@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Click Marker</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #f0f0f0;
+            cursor: crosshair;
+            user-select: none;
+            position: relative;
+        }
+
+        .marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+        }
+
+        .coords {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: #000;
+            color: #0f0;
+            padding: 10px 15px;
+            font-family: monospace;
+            font-size: 16px;
+            border-radius: 8px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="coords">X: 0, Y: 0</div>
+
+    <script>
+        const coordsDiv = document.querySelector('.coords');
+        let marker = null;
+
+        function showClick(x, y) {
+            coordsDiv.textContent = `X: ${x}, Y: ${y}`;
+
+            // Remove old marker if exists
+            if (marker) marker.remove();
+
+            // Create new marker
+            marker = document.createElement('div');
+            marker.className = 'marker';
+            marker.style.left = `${x}px`;
+            marker.style.top = `${y}px`;
+            document.body.appendChild(marker);
+        }
+
+        document.addEventListener('click', (e) => {
+            showClick(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            showClick(touch.clientX, touch.clientY);
+        });
+    </script>
+
+</body>
+
+</html>
